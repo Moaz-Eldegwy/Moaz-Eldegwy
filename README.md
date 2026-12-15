@@ -1,5 +1,5 @@
 <!-- Built by build.py from profile.json. Edit profile.json, not this file. -->
-<p align="center"><img src="assets/header.svg" width="100%" alt="Moaz — I train language models to reason and act."></p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg"><img src="assets/header.svg" width="100%" alt="Moaz — I train language models to reason and act."></picture></p>
 
 <img src="assets/about.svg" width="100%" alt="about">
 

@@ -84,7 +84,7 @@ FONT = {
 
 
 # ---------- SVG helpers ----------
-def svg(w, h, body, label):
+def svg(w, h, body, label, frame=True):
     css = (
         f"text{{font-family:{MONO}}}"
         ".r{opacity:0;animation:in .45s ease-out forwards}"
@@ -94,8 +94,8 @@ def svg(w, h, body, label):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
         f'role="img" aria-label="{escape(label)}"><style>{css}</style>'
-        f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="12" fill="{BG}" stroke="{LINE}"/>'
-        f"{body}</svg>"
+        + (f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="12" fill="{BG}" stroke="{LINE}"/>' if frame else "")
+        +         f"{body}</svg>"
     )
 
 
@@ -188,7 +188,9 @@ def demo_grid(grid):
 
 
 # ---------- sections ----------
-def header(cfg, grid):
+def header(cfg, grid, text=None, muted=None):
+    """No card behind it. text/muted override the colors (light-mode copy)."""
+    TEXT_, MUTED_ = text or TEXT, muted or MUTED
     n = len(grid)
     face_px, pad = 264, 28
     pitch = face_px / n
@@ -214,9 +216,9 @@ def header(cfg, grid):
                                 f'{sq(x0 + (cx + gx) * cell, y0 + gy * cell, cell * 0.86, REDS[5 if (gx + gy) % 5 else 4], 1.5)}</g>')
         cx += len(g[0]) + 1
     ty = y0 + 7 * cell + 40
-    body.append(txt(x0, ty, cfg["tagline"], 15, TEXT, 700))
-    body.append(sq(x0, ty + 18, 8, REDS[4], 1) + txt(x0 + 16, ty + 26, cfg.get("location", ""), 12, MUTED))
-    return svg(W, face_px + pad * 2, "".join(body), f'{cfg["display_name"]}: {cfg["tagline"]}')
+    body.append(txt(x0, ty, cfg["tagline"], 15, TEXT_, 700))
+    body.append(sq(x0, ty + 18, 8, REDS[4], 1) + txt(x0 + 16, ty + 26, cfg.get("location", ""), 12, MUTED_))
+    return svg(W, face_px + pad * 2, "".join(body), f'{cfg["display_name"]}: {cfg["tagline"]}', frame=False)
 
 
 def about(cfg):
@@ -436,7 +438,9 @@ def demo_stats():
 # ---------- README ----------
 def readme(cfg, has_streak):
     img = lambda f, alt: f'<img src="assets/{f}" width="100%" alt="{escape(alt)}">'
-    parts = [f'<p align="center">{img("header.svg", cfg["display_name"] + " — " + cfg["tagline"])}</p>',
+    head = ('<picture><source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">'
+            + img("header.svg", cfg["display_name"] + " — " + cfg["tagline"]) + "</picture>")
+    parts = [f'<p align="center">{head}</p>',
              img("about.svg", "about"), img("stack.svg", "stack"), img("stats.svg", "stats")]
     if has_streak:
         parts.append(img("streak.svg", "contribution streak"))
@@ -472,7 +476,8 @@ def main():
         grid = demo_grid(a.grid)
 
     st = demo_stats() if a.demo else fetch_stats(cfg["github_user"], cfg.get("language_skip_repos", []))
-    out = {"header.svg": header(cfg, grid), "about.svg": about(cfg), "stack.svg": stack(cfg),
+    out = {"header.svg": header(cfg, grid),
+           "header-light.svg": header(cfg, grid, MODES["light"]["TEXT"], MODES["light"]["MUTED"]), "about.svg": about(cfg), "stack.svg": stack(cfg),
            "stats.svg": stats(st), "footer.svg": footer(cfg)}
     s = streak(st)
     if s:
