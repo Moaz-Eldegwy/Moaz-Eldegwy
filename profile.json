@@ -1,0 +1,123 @@
+{
+  "github_user": "Moaz-Eldegwy",
+  "theme": {
+    "accent": "red",
+    "mode": "dark"
+  },
+  "display_name": "Moaz",
+  "tagline": "I train language models to reason and act.",
+  "location": "Giza, Egypt  ·  open to AI engineering roles",
+  "about": [
+    "freelance: AI sales agents for Mobader (KSA), Emetco, Egypt Scholars",
+    "research: LABD, teaching small LMs to self-correct (under review)",
+    "lead: NASA Space Apps team, Star Engine GraphRAG over 494 papers",
+    "graduate: B.Sc. (Hons) IT & Computing (AI), Open University UK, 2026",
+    "ship 65+ software projects for clients (2020-2025)",
+    "init: start freelancing in web development at 16 (2020)"
+  ],
+  "stack": {
+    "methods": [
+      "SFT",
+      "LoRA / QLoRA",
+      "GRPO",
+      "Distillation",
+      "RAG",
+      "GraphRAG",
+      "Multi-agent",
+      "Evaluation"
+    ],
+    "training": [
+      "PyTorch",
+      "Transformers",
+      "Datasets",
+      "PEFT",
+      "Accelerate",
+      "Unsloth",
+      "vLLM",
+      "Ollama",
+      "llama.cpp",
+      "W&B",
+      "scikit-learn",
+      "Pandas",
+      "NumPy"
+    ],
+    "agents": [
+      "LangGraph",
+      "LangChain",
+      "Google ADK"
+    ],
+    "engineering": [
+      "Python",
+      "FastAPI",
+      "SQL",
+      "PostgreSQL",
+      "MySQL",
+      "Docker",
+      "CI/CD",
+      "Git",
+      "Linux",
+      "Google Cloud"
+    ]
+  },
+  "projects": [
+    {
+      "name": "labd",
+      "desc": "Teaches small language models multi-step self-correction. Qwen3 trained with SFT, LoRA and GRPO; models on Hugging Face.",
+      "tags": [
+        "Qwen3",
+        "SFT",
+        "GRPO",
+        "distillation"
+      ],
+      "url": "https://github.com/Moaz-Eldegwy/labd"
+    },
+    {
+      "name": "Reasoning-Model-Tutorial",
+      "desc": "Turn a non-reasoning model (Qwen2.5-1.5B) into a reasoning model with SFT and GRPO. Hands-on.",
+      "tags": [
+        "GRPO",
+        "SFT",
+        "notebook"
+      ],
+      "url": "https://github.com/Moaz-Eldegwy/Reasoning-Model-Tutorial"
+    },
+    {
+      "name": "star-engine",
+      "desc": "Hybrid RAG + knowledge-graph search over 494 NASA papers, fully in the browser. Team lead, NASA Space Apps 2025.",
+      "tags": [
+        "GraphRAG",
+        "vector search",
+        "reranking"
+      ],
+      "url": "https://github.com/Moaz-Eldegwy/star-engine"
+    },
+    {
+      "name": "mealgraph",
+      "desc": "Clinical nutrition multi-agent system: LangGraph agents with memory, LP-optimized meal plans, safety checks.",
+      "tags": [
+        "LangGraph",
+        "PuLP",
+        "HF Spaces"
+      ],
+      "url": "https://github.com/Moaz-Eldegwy/mealgraph"
+    }
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "url": "https://moazeldegwy.com/"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/moaz-eldegwy"
+    },
+    {
+      "label": "Hugging Face",
+      "url": "https://huggingface.co/moazeldegwy"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:moazeldegwy@gmail.com"
+    }
+  ]
+}
