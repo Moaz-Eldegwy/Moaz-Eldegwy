@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: "17 3 * * *"   # every day, 03:17 UTC
   workflow_dispatch:
+  push:                    # rebuild right away when you edit your text or the script
+    branches: [main]
+    paths:
+      - profile.json
+      - build.py
+      - .github/workflows/update.yml
 permissions:
   contents: write
 jobs:
